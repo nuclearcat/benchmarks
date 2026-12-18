@@ -1,0 +1,24 @@
+CPU,3,7.3.4-t100ta
+ID,cpu family,6
+ID,model,55
+ID,model name,Intel(R) Atom(TM) CPU  Z3740  @ 1.33GHz
+ID,stepping,3
+ID,microcode,0x31e
+CACHE,1,Data,24K,3
+CACHE,1,Instruction,32K,3
+CACHE,2,Unified,1024K,2-3
+SIBLINGS,3
+FREQUENCY,intel_cpufreq,ondemand,533200,1866200
+PMU,cpu,silvermont,4
+EVENT,branch-instructions,event=0xc4
+EVENT,branch-misses,event=0xc5
+EVENT,cpu-cycles,event=0x3c
+EVENT,instructions,event=0xc0
+CONFIG_SHA256,e5ba971f9156a5a36bf3fe9b323d20dfc9008fafa0ec6204d166a4ceba77a5c3
+CONFIG_BPF_SYSCALL=y
+CONFIG_BPF_JIT_ALWAYS_ON=y
+CONFIG_IP_MULTIPLE_TABLES=y
+CONFIG_IP_ROUTE_MULTIPATH=y
+CONFIG_IPV6=y
+CONFIG_NETFILTER=y
+CONFIG_NF_CONNTRACK=y

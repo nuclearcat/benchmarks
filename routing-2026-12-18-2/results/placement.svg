@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 442" width="1080" height="442" role="img" aria-labelledby="title desc">
+<title id="title">IPv4 lookup time at 100,000 prefixes</title>
+<desc id="desc">VPP takes less time on each core when the same prefix lengths use networks sampled from a BGP view. Each panel has a separate scale.</desc>
+<rect width="1080" height="442" fill="#fff"/>
+<text x="32" y="42" fill="#142d46" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">IPv4 lookup time at 100,000 prefixes</text>
+<text x="32" y="72" fill="#486078" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">Mean ns per lookup   ·   64 independent keys per call   ·   Uniform IPv4 queries</text>
+<rect x="40" y="97" width="21.000" height="13" rx="3" fill="#335fb0"/>
+<text x="70" y="110" fill="#142d46" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Scattered prefixes</text>
+<rect x="283" y="97" width="21.000" height="13" rx="3" fill="#007c73"/>
+<text x="313" y="110" fill="#142d46" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">BGP sample</text>
+<text x="1042" y="110" fill="#486078" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">Separate scale for each core</text>
+<text x="34" y="154" fill="#142d46" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">Atom Z3740</text>
+<rect x="96" y="175" width="1.000" height="164" rx="3" fill="#dce5ee"/>
+<text x="96" y="360" fill="#486078" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<rect x="194.5" y="175" width="1.000" height="164" rx="3" fill="#dce5ee"/>
+<text x="194.5" y="360" fill="#486078" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">60</text>
+<rect x="293" y="175" width="1.000" height="164" rx="3" fill="#dce5ee"/>
+<text x="293" y="360" fill="#486078" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">120</text>
+<text x="34" y="213" fill="#142d46" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">VPP</text>
+<rect x="96" y="182" width="192.786" height="23" rx="3" fill="#335fb0"/>
+<text x="295.786" y="199" fill="#335fb0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">117.43</text>
+<rect x="96" y="214" width="92.758" height="23" rx="3" fill="#007c73"/>
+<text x="195.758" y="231" fill="#007c73" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">56.50</text>
+<text x="34" y="301" fill="#142d46" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">DPDK</text>
+<rect x="96" y="270" width="170.137" height="23" rx="3" fill="#335fb0"/>
+<text x="273.137" y="287" fill="#335fb0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">103.64</text>
+<rect x="96" y="302" width="166.022" height="23" rx="3" fill="#007c73"/>
+<text x="269.022" y="319" fill="#007c73" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">101.13</text>
+<text x="386" y="154" fill="#142d46" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">i9 P-core</text>
+<rect x="448" y="175" width="1.000" height="164" rx="3" fill="#dce5ee"/>
+<text x="448" y="360" fill="#486078" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<rect x="546.5" y="175" width="1.000" height="164" rx="3" fill="#dce5ee"/>
+<text x="546.5" y="360" fill="#486078" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">5</text>
+<rect x="645" y="175" width="1.000" height="164" rx="3" fill="#dce5ee"/>
+<text x="645" y="360" fill="#486078" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">10</text>
+<text x="386" y="213" fill="#142d46" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">VPP</text>
+<rect x="448" y="182" width="166.824" height="23" rx="3" fill="#335fb0"/>
+<text x="621.824" y="199" fill="#335fb0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">8.47</text>
+<rect x="448" y="214" width="118.300" height="23" rx="3" fill="#007c73"/>
+<text x="573.3" y="231" fill="#007c73" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">6.01</text>
+<text x="386" y="301" fill="#142d46" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">DPDK</text>
+<rect x="448" y="270" width="154.777" height="23" rx="3" fill="#335fb0"/>
+<text x="609.777" y="287" fill="#335fb0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">7.86</text>
+<rect x="448" y="302" width="167.126" height="23" rx="3" fill="#007c73"/>
+<text x="622.126" y="319" fill="#007c73" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">8.48</text>
+<text x="738" y="154" fill="#142d46" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">i9 E-core</text>
+<rect x="800" y="175" width="1.000" height="164" rx="3" fill="#dce5ee"/>
+<text x="800" y="360" fill="#486078" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<rect x="898.5" y="175" width="1.000" height="164" rx="3" fill="#dce5ee"/>
+<text x="898.5" y="360" fill="#486078" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">12</text>
+<rect x="997" y="175" width="1.000" height="164" rx="3" fill="#dce5ee"/>
+<text x="997" y="360" fill="#486078" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">24</text>
+<text x="738" y="213" fill="#142d46" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">VPP</text>
+<rect x="800" y="182" width="170.421" height="23" rx="3" fill="#335fb0"/>
+<text x="977.421" y="199" fill="#335fb0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">20.76</text>
+<rect x="800" y="214" width="147.766" height="23" rx="3" fill="#007c73"/>
+<text x="954.766" y="231" fill="#007c73" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">18.00</text>
+<text x="738" y="301" fill="#142d46" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">DPDK</text>
+<rect x="800" y="270" width="116.578" height="23" rx="3" fill="#335fb0"/>
+<text x="923.578" y="287" fill="#335fb0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">14.20</text>
+<rect x="800" y="302" width="119.914" height="23" rx="3" fill="#007c73"/>
+<text x="926.914" y="319" fill="#007c73" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">14.61</text>
+<rect x="32" y="386" width="1016.000" height="1" rx="0.5" fill="#dce5ee"/>
+<text x="32" y="419" fill="#142d46" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start">VPP second-table reads per 100 queries     77.48 scattered     /     27.61 BGP sample</text>
+</svg>

@@ -1,0 +1,44 @@
+--- netlink.h
++++ netlink.h
+@@ -92,7 +92,7 @@
+     }
+ }
+ inline void load_ipset(const Routes &routes, unsigned id, u32 buckets, u32 limit, u32 seed) {
+-    Netlink nl(NETLINK_NETFILTER);
++    Netlink<32768> nl(NETLINK_NETFILTER);
+     nfgenmsg nfg{};
+     nfg.nfgen_family = AF_INET;
+     const string name = "bench" + to_string(id);
+@@ -113,16 +113,23 @@
+     nl.net32(IPSET_ATTR_CADT_FLAGS, IPSET_FLAG_WITH_SKBINFO);
+     nl.finish(data);
+     nl.submit();
+-    for (const auto &x : routes) {
++    // Batch only the setup path. The timed kernel code is unchanged.
++    for (size_t base=0; base<routes.size(); base+=512) {
+         start(IPSET_CMD_ADD);
+-        data = nl.nest(IPSET_ATTR_DATA);
+-        auto ip = nl.nest(IPSET_ATTR_IP);
+-        nl.net32(IPSET_ATTR_IPADDR_IPV4, x.net);
+-        nl.finish(ip);
+-        nl.byte(IPSET_ATTR_CIDR, x.len);
+-        u64 mark = htobe64((u64(x.value)<<32) | 0xffffffffu);
+-        nl.put(IPSET_ATTR_SKBMARK | NLA_F_NET_BYTEORDER, &mark, sizeof(mark));
+-        nl.finish(data);
++        nl.net32(IPSET_ATTR_LINENO, base+1);
++        auto group=nl.nest(IPSET_ATTR_ADT);
++        for (size_t j=base; j<std::min(routes.size(),base+512); ++j) {
++            const auto &x=routes[j];
++            data = nl.nest(IPSET_ATTR_DATA);
++            auto ip = nl.nest(IPSET_ATTR_IP);
++            nl.net32(IPSET_ATTR_IPADDR_IPV4, x.net);
++            nl.finish(ip);
++            nl.byte(IPSET_ATTR_CIDR, x.len);
++            u64 mark = htobe64((u64(x.value)<<32) | 0xffffffffu);
++            nl.put(IPSET_ATTR_SKBMARK | NLA_F_NET_BYTEORDER, &mark, sizeof(mark));
++            nl.finish(data);
++        }
++        nl.finish(group);
+         nl.submit();
+     }
+ }

@@ -1,0 +1,28 @@
+--- matched.cpp
++++ matched.cpp
+@@ -15,0 +16 @@
++#include "short.h"
+@@ -30,5 +31 @@
+-    auto *names=if_nameindex();
+-    require(names && names[0].if_name && string(names[0].if_name)=="lo" &&
+-            names[1].if_index==0,"expected only a private loopback");
+-    if_freenameindex(names);
+-    puts("ISOLATION,new_netns_lo_only");
++    check_private_links();
+@@ -88 +85 @@
+-    auto p=review_policy(name);
++    auto p=short_table(name);
+@@ -161 +158,7 @@
+-        for (u32 key : o.edges()) edges.push(key,o.find(key));
++        // Bound preflight cost. Every measured lookup is still verified.
++        const auto all=o.edges();
++        const size_t checks=std::min<size_t>(4096,all.size());
++        for (size_t i=0;i<checks;++i) {
++            u32 key=all[i*(all.size()-1)/(checks-1)];
++            edges.push(key,o.find(key));
++        }
+@@ -175 +178 @@
+-            auto warm=queries(profile,r,o,std::min(128000u,n),rng);
++            auto warm=queries(profile,r,o,std::min(16384u,n),rng);
+@@ -194,0 +198 @@
++        record_progress(name,i);

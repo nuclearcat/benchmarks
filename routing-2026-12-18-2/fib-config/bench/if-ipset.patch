@@ -1,0 +1,29 @@
+--- routebench.c
++++ routebench.c
+@@ -12,0 +13 @@
++#ifdef CONFIG_IP_SET
+@@ -15,0 +17 @@
++#endif
+@@ -31,0 +34 @@
++#ifdef CONFIG_IP_SET
+@@ -53,0 +57 @@
++#endif
+@@ -130,0 +135 @@
++#ifdef CONFIG_IP_SET
+@@ -131,0 +137 @@
++#endif
+@@ -148,0 +155 @@
++#ifdef CONFIG_IP_SET
+@@ -165 +172,3 @@
+-	} else if (r.mode == RB_JIT) {
++	} else
++#endif
++	if (r.mode == RB_JIT) {
+@@ -201,0 +211 @@
++#ifdef CONFIG_IP_SET
+@@ -204,0 +215 @@
++#endif
+@@ -242,0 +254 @@
++#ifdef CONFIG_IP_SET
+@@ -244,0 +257 @@
++#endif

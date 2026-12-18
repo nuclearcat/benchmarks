@@ -1,0 +1,22 @@
+CPU,20,7.3.7
+ID,cpu family,6
+ID,model,151
+ID,model name,12th Gen Intel(R) Core(TM) i9-12900T
+ID,stepping,2
+ID,microcode,0x3e
+CACHE,1,Data,32K,20
+CACHE,1,Instruction,64K,20
+CACHE,2,Unified,2048K,20-23
+CACHE,3,Unified,30720K,0-23
+SIBLINGS,20
+FREQUENCY,intel_pstate,powersave,800000,3600000
+PMU,cpu_atom,alderlake_hybrid,10
+EVENT,branch-instructions,event=0xc4
+EVENT,branch-misses,event=0xc5
+EVENT,cpu-cycles,event=0x3c
+EVENT,instructions,event=0xc0
+bpf_ipv4_fib_lookup
+bpf_skb_fib_lookup
+fib_table_lookup
+ip6_route_output_flags
+nf_hook_slow
