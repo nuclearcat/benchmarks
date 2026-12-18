@@ -70,7 +70,7 @@ details{margin-top:10px}summary{font-weight:650;color:var(--teal);cursor:pointer
 <main>
 <header><div><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="kicker">ROUTING STUDY &nbsp; / &nbsp; 04 &nbsp; · &nbsp; 18 DEC 2026</span></div>
 <h1>Inside an IPv4 lookup</h1>
-<p>Compare executed x86-64 instructions and per-result costs across five lookup paths.</p></div>
+<p>Compare executed x86-64 instructions and per-result costs across five lookup paths. <a id="replayLink" href="https://nuclearcat.github.io/benchmarks/emulator/">Replay lookups and cache activity ↗</a></p></div>
 <label>Measured hardware<select id="core"><option value="pcore">i9-12900T · P-core</option><option value="ecore">i9-12900T · E-core</option></select></label></header>
 <div class="selectors">
 <label>Route table<select id="table"><option value="example4">Four nested prefixes</option><option value="scatter100k" selected>Scattered · 100,000</option><option value="real100k">BGP sample · 100,000</option></select></label>
@@ -137,6 +137,7 @@ function initPanel(id,method){
 }
 const panels=[initPanel('left','vpp'),initPanel('right','dpdk')];
 const src=data.source,params=new URLSearchParams(location.search);
+if(location.protocol==='file:')get('replayLink').href='emulator.html';
 const frameText=src.frames.map(([fn,file,n])=>[fn+'()',src.files[file].path+(n?':'+n:''),src.files[file].lines[n]||''].join(' ').toLowerCase());
 for(const [name,text] of Object.entries(src.notices)){
  const part=el('details');
