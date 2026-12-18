@@ -46,7 +46,7 @@ details{margin-top:10px}summary{font-weight:650;color:var(--teal);cursor:pointer
 .toggle input{margin:0;accent-color:var(--teal);width:15px;height:15px;cursor:pointer}
 .toggle:has(input:checked){background:#e3f6ef;border-color:#65a99e;color:#025a52}
 #sourcehelp{font-size:13px;color:var(--dim);margin:-2px 0 12px}#sourcehelp strong{color:var(--teal)}
-.stream .fn{z-index:1}.stream .block{border-left:3px solid #447885}
+#assembly{scroll-margin-top:16px}.stream{scroll-padding-top:33px}.stream .fn{z-index:1}.stream .block{border-left:3px solid #447885}
 .block .code{padding-left:0}.block:hover,.block:focus-within{border-left-color:#91e3cc}
 .src{background:#1b3545;margin:0;border-top:1px solid #345464;border-bottom:1px solid #345464;color:#eefaff;font:12px/1.5 ui-monospace,'DejaVu Sans Mono',monospace}
 .src summary,.unmapped{display:grid;grid-template-columns:12px minmax(0,1fr);gap:3px 7px;padding:8px 12px 8px 8px;list-style:none;color:#f3f9ff;font-weight:400;overflow-wrap:anywhere}
@@ -57,6 +57,7 @@ details{margin-top:10px}summary{font-weight:650;color:var(--teal);cursor:pointer
 .sourcehead a{color:#c0d9eb;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#7197ab}
 .sourcehead a:hover{color:white}.callerCount,.unmapped{color:#bdd0dc;font:12px/1.5 system-ui,sans-serif}
 .src code{grid-column:2;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;color:#ffe3aa}
+.src code .operator{white-space:nowrap;display:inline-block;color:inherit}
 .context{background:#142d3d;padding:7px 0}.context div{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:2px 12px 2px 0;min-width:0}
 .context span{color:#a9c3d1;text-align:right}.context code{color:#cce0ea}.context .active{background:#224c53}
 .active code,.active span{color:#ffe3aa}.caller{display:grid;gap:3px;grid-template-columns:12px minmax(0,1fr);padding:7px 10px 8px;background:#17303f;border-top:1px solid #325161}
@@ -80,7 +81,7 @@ details{margin-top:10px}summary{font-weight:650;color:var(--teal);cursor:pointer
 <div class="scroll"><table aria-label="Measured cycles and time per result"><thead><tr><th>Lookup</th><th>Selected IP × repeat</th><th>Grouped keys</th><th>Uniform</th><th>Uniform cycles</th><th>Chained</th><th>Uniform ns</th></tr></thead>
 <tbody id="costs"></tbody></table></div>
 <div class="note">The selected IP repeats in the first column. Grouped keys repeat each of 4,096 addresses 256 times. Uniform and chained columns use identical million-key streams. Direct FIB is a separate KVM run. All other rows are native.</div></div>
-<section class="sectiontitle"><h2>Assembly in execution order</h2>
+<section class="sectiontitle" id="assembly"><h2>Assembly in execution order</h2>
 <div class="tool">
 <label class="toggle"><input id="source" type="checkbox" aria-controls="columns" aria-describedby="sourcehelp">C source</label>
 <label>Show<select id="filter"><option value="all">All instructions</option><option value="read">Loads</option><option value="flow">Branches &amp; calls</option><option value="call">Calls</option><option value="key">Table &amp; trie steps</option></select></label>
@@ -130,8 +131,9 @@ function initPanel(id,method){
   const score=el('div','score'),stats=el('div','stats'),desc=el('p','explain'),stream=el('div','stream');
   stream.tabIndex=0;stream.setAttribute('aria-label',id+' assembly instructions');
   row.append(choice,score);top.append(row,stats,desc);panel.append(top,stream);get('columns').append(panel);
-  choice.addEventListener('change',render);
-  return {choice,score,stats,desc,stream};
+  const view={choice,score,stats,desc,stream};
+  choice.addEventListener('change',()=>{renderPanel(view);syncLink()});
+  return view;
 }
 const panels=[initPanel('left','vpp'),initPanel('right','dpdk')];
 const src=data.source,params=new URLSearchParams(location.search);
@@ -152,13 +154,21 @@ function sourceHead([fn,file,n],callers=0){
  if(callers)head.append(el('span','callerCount',callers+' caller'+(callers===1?'':'s')));
  return head;
 }
+function cLine(text){
+ const code=el('code');
+ // Wrap beside pointer and comparison operators on narrow screens, keeping each operator intact.
+ text.split(/(->|>>|<<|&&|\|\||==|!=|>=|<=)/).forEach((part,i)=>{
+  if(part)code.append(i%2?el('span','operator',part):document.createTextNode(part));
+ });
+ return code;
+}
 function contextLines(file,n){
  const lines=src.files[file].lines,box=el('div','context'),excerpt=[];
  for(let line=n-2;line<=n+2;line++)if(lines[line]!==undefined)excerpt.push([line,lines[line]]);
  const indent=Math.min(...excerpt.filter(([,s])=>s.trim()).map(([,s])=>s.search(/\S/)));
  for(const [number,text] of excerpt){
   const row=el('div',number===n?'active':'');
-  row.append(el('span','',number),el('code','',text.slice(indent)));box.append(row);
+  row.append(el('span','',number),cLine(text.slice(indent)));box.append(row);
  }
  return box;
 }
@@ -170,8 +180,7 @@ function sourceBand(stack){
   const row=el('div','src unmapped');row.append(el('b','',fn+'()'),' · No C line assigned');return row;
  }
  const band=el('details','src'),summary=el('summary');
- summary.append(sourceHead(first,callers.length),
-   el('code','',n?src.files[file].lines[n].trim():'No C line assigned'));
+ summary.append(sourceHead(first,callers.length),cLine(n?src.files[file].lines[n].trim():'No C line assigned'));
  band.append(summary);
  let ready=false;
  band.addEventListener('toggle',()=>{
@@ -180,7 +189,7 @@ function sourceBand(stack){
   if(n)band.append(contextLines(file,n));
   for(const frame of callers){
    const [,name,line]=frame,caller=el('div','caller');
-   caller.append(sourceHead(frame),el('code','',line?src.files[name].lines[line].trim():'No C line assigned'));
+   caller.append(sourceHead(frame),cLine(line?src.files[name].lines[line].trim():'No C line assigned'));
    band.append(caller);
   }
  });
@@ -208,11 +217,14 @@ function showCosts(){
   tbody.append(row);
  }
 }
+function showModel(panel){
+ const model=data.ideal[ipKey()+'/'+panel.choice.value+'/'+get('model').value];
+ panel.score.replaceChildren(el('b','',model.toFixed(1)),document.createTextNode(' resource cycles'));
+}
 function renderPanel(panel,anchor){
  const m=panel.choice.value,k=ipKey(),ops=data.code[k][m],meta=data.stats[k+'/'+m];
  const [ip,result,reads,writes,lines,cond,calls,nodes,entries]=meta;
- const model=data.ideal[k+'/'+m+'/'+get('model').value];
- panel.score.replaceChildren(el('b','',model.toFixed(1)),document.createTextNode(' resource cycles'));
+ showModel(panel);
  panel.stats.replaceChildren();
  const stats=[['instructions',ops.length],['reads',reads],['lines read',lines],['conditional jumps',cond]];
  stats.forEach(([n,v],i)=>{if(i)panel.stats.append('  ·  ');panel.stats.append(stat(n,v))});
@@ -268,7 +280,7 @@ function sourceMode(){
  const enabled=get('source').checked;
  get('columns').classList.toggle('withsource',enabled);
  get('sourcehelp').hidden=!enabled;
- get('search').placeholder=enabled?'Filter C or assembly':'Filter, e.g. imul';
+ get('search').placeholder=enabled?'C or assembly':'Filter, e.g. imul';
 }
 function syncLink(){
  if(location.protocol!=='https:'&&location.protocol!=='http:')return;
@@ -288,7 +300,9 @@ function render(){
  showCosts();panels.forEach(panel=>renderPanel(panel));syncLink();
 }
 get('table').addEventListener('change',()=>updateExamples());
-for(const id of ['probe','core','filter','model'])get(id).addEventListener('change',render);
+for(const id of ['probe','filter'])get(id).addEventListener('change',render);
+get('core').addEventListener('change',()=>{showCosts();syncLink()});
+get('model').addEventListener('change',()=>{panels.forEach(showModel);syncLink()});
 get('search').addEventListener('input',()=>panels.forEach(panel=>renderPanel(panel)));
 get('bytes').addEventListener('change',()=>{get('columns').classList.toggle('showbytes',get('bytes').checked);syncLink()});
 get('source').addEventListener('change',()=>{
