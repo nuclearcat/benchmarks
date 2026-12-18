@@ -267,6 +267,29 @@ dialog::backdrop{background:#0a253aba}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-height:490px){.console{position:static}.watch.visible{display:none}}
 #snippet .symbolPair{display:inline-block;white-space:nowrap}
+#allLines{font-size:11.5px;min-height:23px;padding:2px 7px;border-color:#c1d9d5;color:var(--green)}
+#directory{width:min(940px,96vw);max-width:96vw;margin:auto}
+.directoryBody{padding:15px 22px 18px}
+#dirStats{font-size:13px;color:var(--ink);font-weight:600}
+.dirControls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:10px 0}
+#dirSearch{border:1px solid #c6d5dc;border-radius:7px;padding:6px 10px;width:210px;height:35px;color:var(--ink);cursor:text;font-size:13px;min-width:0}
+#dirCount{margin-left:auto;font-size:12px;color:var(--sub)}
+.directoryBody .bytelegend{justify-content:flex-start;margin:2px 0 10px}
+#dirWrap{max-height:48vh;border-radius:8px;border:1px solid var(--line)}
+#dirRows td{font:12px/1.45 var(--mono);padding-block:5px}
+#dirRows td.live{color:var(--green);font-weight:680}
+#dirRows td.absent{color:#869da6}
+#dirRows td button{min-width:48px}
+#dirRows td.delta{position:sticky;left:0;background:white}
+#dirWrap th:first-child{position:sticky;left:0;z-index:2}
+#dirRows .band{display:block;width:154px;height:16px;border-radius:3px}
+#directory p{font-size:12px;color:var(--sub);margin:10px 0 0}
+@media(max-width:1080px){.key #order{display:none}.key #allLines{margin-left:auto}}
+@media(max-width:600px){
+ .directoryBody{padding:11px}.dirControls{gap:5px}#dirFilter,#dirSearch{font-size:11.5px;width:calc(50% - 4px)}
+ #dirRows td,#dirWrap th{padding:4px 5px;font-size:11px}#dirRows .band{width:94px}
+ #dirCount{margin-left:0}#dirWrap{max-height:45vh}.key #allLines{margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -375,7 +398,7 @@ dialog::backdrop{background:#0a253aba}
   </div>
   <div class="storage" id="storage">
     <div class="racks" id="racks"></div>
-    <div class="key"><span><i class="code"></i>Code</span><span><i class="data"></i>Data</span><span><i class="carry"></i>Carried over</span><span><i class="current"></i>Selected</span><span id="order">Recent first</span></div>
+    <div class="key"><span><i class="code"></i>Code</span><span><i class="data"></i>Data</span><span><i class="carry"></i>Carried over</span><span><i class="current"></i>Selected</span><span id="order">Recent first</span><button id="allLines" aria-haspopup="dialog">All lines</button></div>
   </div>
   <section class="inspect" id="inspect">
     <div class="inspecthead"><strong id="tag"></strong><span id="lineName"></span><span id="resident"></span><button id="unpin" hidden>Follow</button></div>
@@ -397,6 +420,30 @@ dialog::backdrop{background:#0a253aba}
 <footer><span>QEMU instruction and data trace · Linux 7.3.4 · VPP 25.10 · DPDK 23.11</span>
   <span>Playback speed is illustrative. Cache hits and evictions are model outputs.</span></footer>
 </main>
+<dialog id="directory" aria-labelledby="directoryTitle">
+  <div class="dialoghead"><h2 id="directoryTitle">Cache line history</h2><button id="closeDirectory" class="icon" aria-label="Close line history"><svg><use href="#i-close"/></svg></button></div>
+  <div class="directoryBody">
+    <div id="dirStats"></div>
+    <div class="dirControls">
+      <select id="dirFilter" aria-label="Filter lines">
+        <option value="all">All touched lines</option><option value="resident">Still cached</option>
+        <option value="carried">Carried into this IP</option><option value="used">Touched this IP</option>
+        <option value="lost">Fully evicted</option><option value="code">Code lines</option><option value="data">Data lines</option>
+        <option value="i">In L1I</option><option value="d">In L1D</option><option value="l2">In L2</option><option value="l3">In L3</option>
+      </select>
+      <input type="search" id="dirSearch" placeholder="Find a tag or object" aria-label="Find a line by tag, object or last IP">
+      <span id="dirCount" aria-live="polite"></span>
+    </div>
+    <div class="bytelegend"><span><i class="old"></i>Earlier IP</span><span><i class="now"></i>This IP</span><span>Gray bytes untouched</span></div>
+    <div class="tablewrap" id="dirWrap">
+      <table aria-label="Every code and data line touched so far">
+        <thead><tr><th>Pin line</th><th>Bytes 0–63</th><th>L1</th><th>L2</th><th>L3</th><th>Last IP</th><th>Last object</th></tr></thead>
+        <tbody id="dirRows"></tbody>
+      </table>
+    </div>
+    <p>Each number is the simulated set holding this line. An empty level shows a dash. Select a tag to pin it before continuing playback.</p>
+  </div>
+</dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
   <div class="dialoghead"><h2 id="guideTitle">How to read a lookup</h2><button id="closeGuide" class="icon" aria-label="Close guide"><svg><use href="#i-close"/></svg></button></div>
   <div class="dialogbody">
@@ -407,7 +454,7 @@ dialog::backdrop{background:#0a253aba}
     <p>Each table has 64 recorded destinations. The first eight illustrate nearby and repeated addresses. Forty-eight uniformly generated addresses follow, then the original eight repeat. Each method processes the same keys in order. The selected table and method start with an empty cache. Jumping ahead executes the intervening steps. Rewinding reconstructs their cache state. The page address preserves your selection and position when paused.</p>
     <h3>Track a cache line</h3>
     <p><b>I</b> identifies a code line and <b>D</b> a data line. A label stays attached to one 64-byte block throughout the batch for the selected table and method. The request tabs use <b>IF</b> for instruction fetch, <b>R</b> for read and <b>W</b> for write. The scrubber marks data in green and control flow in orange. Longer traces show table steps and calls.</p>
-    <p>Each cache row starts with its most recently used line. Underlines mark copies retained since this IP started. The larger models show a window of recent lines. Select a line to pin its residency and byte history. <b>Follow</b> returns to the current access.</p>
+    <p>Each cache row starts with its most recently used line. Underlines mark copies retained since this IP started. The larger models show recent lines. <b>All lines</b> lists every touched line, including fully evicted ones, and the set of each remaining copy. Select a line to pin its residency and byte history. <b>Follow</b> returns to the current access.</p>
     <p>A read or write probes L1D, L2, L3 and then RAM. Simulated code fetches use L1I and the same lower levels. The pulse travels to the hit level and back. Each missed level receives a copy. Select individual requests when a single instruction spans two code lines or makes multiple accesses. The byte strip records touched offsets, including earlier touches after eviction. The residency labels show where a copy exists now.</p>
     <h3>Cache assumptions</h3>
     <div id="modelGuide"></div>
@@ -570,7 +617,8 @@ class Replay {
     this.stats=counters();
     this.lastData=null;this.lastValue=null;this.log=[];
     this.touched=new Set();
-    this.stats.carried=this.banks.l3.items.size;
+    this.carried=new Set(this.banks.l3.items.keys());
+    this.stats.carried=this.carried.size;
     this.stats.reused=0;this.stats.fresh=0;this.stats.returned=0;
     this.stats.newData=0;this.stats.reusedData=0;
   }
@@ -669,18 +717,17 @@ class Replay {
     }
     return this.frame;
   }
-  find(dir=1,kind='all'){
+  find(dir=1,kind='all',boundaries=true){
     let q=this.q,i=this.step;
     for(;;){
-      const {ids,accesses}=this.queries[q];
       i+=dir;
-      if(i<0||i>=ids.length){
-        if(!this.queries[q+dir])return [q,this.step];
-        q+=dir;
-        return [q,dir===1?0:this.queries[q].ids.length-1];
+      if(i<0||i>=this.queries[q].ids.length){
+        if(!this.queries[q+dir])return [this.q,this.step];
+        q+=dir;i=dir===1?0:this.queries[q].ids.length-1;
       }
+      const {ids,accesses}=this.queries[q];
       const op=this.data.ops[ids[i]];
-      if(kind==='all'||i===0||i===ids.length-1||
+      if(kind==='all'||(boundaries&&(i===0||i===ids.length-1))||
          (kind==='memory'&&accesses.has(i))||(kind==='flow'&&op.flow)||
          (kind==='route'&&op.important))return [q,i];
     }
@@ -710,7 +757,7 @@ function put(id,txt){el(id).textContent=txt}
 function listen(id,event,fn){el(id).addEventListener(event,fn)}
 function one(i){return String(i+1).padStart(2,'0')}
 function range(lo,len){return len===1?String(lo):lo+'–'+(lo+len-1)}
-function plural(n,word){return n+' '+word+(n===1?'':'s')}
+function plural(n,word){return compact(n)+' '+word+(n===1?'':'s')}
 function compact(n){return n.toLocaleString('en-US')}
 const motionPref=matchMedia('(prefers-reduced-motion: reduce)');
 function animate(n,frames,options){
@@ -831,6 +878,10 @@ function drawScrub(){
   el('nextIP').disabled=q===replay.ips.length-1;
   el('end').disabled=step===size-1;
   for(const id of ['step','nextMem','nextJump'])el(id).disabled=done;
+  if(q===63&&!done){
+    el('nextMem').disabled=replay.find(1,'memory',false)[1]===step;
+    el('nextJump').disabled=replay.find(1,'flow',false)[1]===step;
+  }
   put('playText',playing?'Pause':done?'Replay':'Play');
   el('playGlyph').setAttribute('href',playing?'#i-pause':'#i-play');
   el('play').setAttribute('aria-pressed',String(playing));
@@ -1056,7 +1107,7 @@ function explainInstruction(){
   put('motion',movement);put('explain',text);
   const counts=replay.stats,foot=el('flowStats');foot.replaceChildren();
   for(const [n,kind] of [[counts.taken+'/'+counts.branches,'branches taken'],[counts.jumps,'jumps'],[counts.calls,'calls'],[counts.returns,'returns']]){
-    const x=node('span');x.append(node('b','',n),' '+kind);foot.append(x);
+    const x=node('span');x.append(node('b','',n),' '+(n===1?kind.slice(0,-1):kind));foot.append(x);
   }
 }
 function focusEvent(){
@@ -1206,6 +1257,7 @@ function drawRacks(animateIt){
   previousRack=moving?new Map([...chips].map(([key,chip])=>[key,{
     x:chip.offsetLeft,y:chip.offsetTop,w:chip.offsetWidth,text:chip.textContent}])):null;
   put('order',replay.cache==='demo'?'Recent first':'Recent lines only');
+  put('allLines','All lines ('+replay.tracked.size+')');
 }
 function drawInspector(){
   const f=replay.frame;
@@ -1243,24 +1295,84 @@ function drawInspector(){
 function drawMemory(animateIt){
   drawRequests(animateIt);drawRacks(animateIt);drawInspector();
 }
+function touchedRanges(values,match){
+  const runs=[];
+  for(let i=0;i<64;){
+    if(!match(values[i])){i++;continue}
+    const start=i;
+    while(i<64&&match(values[i]))i++;
+    runs.push(range(start,i-start));
+  }
+  return runs.join(', ')||'none';
+}
+function byteBand(bytes){
+  const band=node('span','band'),stops=[];
+  const colors=['#e2ebef','#94a7d6','#2f9e8b'];
+  const color=n=>!n?0:n===replay.q+1?2:1;
+  for(let i=0;i<64;){
+    const a=i,c=color(bytes[i++]);
+    while(i<64&&color(bytes[i])===c)i++;
+    stops.push(colors[c]+' '+(a/64*100)+'% '+(i/64*100)+'%');
+  }
+  band.style.background=stops.length===1?colors[color(bytes[0])]:'linear-gradient(to right,'+stops.join(',')+')';
+  band.title='This IP · '+touchedRanges(bytes,n=>n===replay.q+1)+' / Earlier · '+
+      touchedRanges(bytes,n=>n>0&&n<replay.q+1);
+  band.setAttribute('role','img');band.setAttribute('aria-label',band.title);
+  return band;
+}
+function showDirectory(){
+  const rows=el('dirRows'),filter=el('dirFilter').value,search=el('dirSearch').value.trim().toLowerCase();
+  const banks=replay.banks,tracked=replay.tracked;
+  const count=BANKS.map(k=>LEVEL_NAMES[k]+' '+banks[k].items.size).join(' · ');
+  put('dirStats','IP '+one(replay.q)+' · '+replay.ips[replay.q][0]+' · '+count);
+  rows.replaceChildren();
+  const latest=[...tracked.values()].sort((a,b)=>b.lastTick-a.lastTick);
+  let shown=0;
+  for(const info of latest){
+    const {id,index,label,last}=info;
+    if(filter==='used'&&last!==replay.q||filter==='resident'&&!banks.l3.items.has(id)||
+      filter==='carried'&&!replay.carried.has(id)||filter==='lost'&&banks.l3.items.has(id)||
+      filter==='code'&&id>0||filter==='data'&&id<0||BANKS.includes(filter)&&!banks[filter].items.has(id))continue;
+    const ip=replay.ips[last][0],name=tagName(id);
+    if(search&&!(name+' '+label+' '+ip+' '+info.lastPC).toLowerCase().includes(search))continue;
+    const row=node('tr',id===pinned?'selected':'');
+    const pick=makeButton(id<0?'code':'data',name,'Pin '+name+' · '+label,()=>{
+      pinned=id;el('directory').close();drawRacks(false);drawInspector();urlState();
+      el('inspect').scrollIntoView?.({block:'center',behavior:'instant'});
+    });
+    const first=node('td','delta'),map=node('td');first.append(pick);map.append(byteBand(info.bytes));
+    row.append(first,map);
+    for(const key of [id<0?'i':'d','l2','l3']){
+      const here=banks[key].items.has(id);
+      const membership=node('td',here?'live':'absent',here?index%banks[key].count:'—');
+      membership.title=LEVEL_NAMES[key]+(here?' · present since IP '+one(banks[key].items.get(id)):' · no copy');
+      row.append(membership);
+    }
+    const addr=node('td','',one(last)+' · '+ip);addr.title='Last used at '+info.lastPC;
+    row.append(addr,node('td','',label));rows.append(row);shown++;
+  }
+  put('dirCount',shown+' of '+tracked.size+' lines');
+  el('dirWrap').scrollTop=0;
+}
 function drawStats(){
   const c=allStats?replay.total:replay.stats,stats=replay.stats,n=c.reads+c.writes;
   el('oneIP').setAttribute('aria-pressed',String(!allStats));el('allIP').setAttribute('aria-pressed',String(allStats));
   put('carryStats','IP '+one(replay.q)+' started with '+plural(stats.carried,'line')+' cached. '+
-    stats.reusedData+' distinct data lines reused on first touch, '+stats.newData+' fetched from RAM.');
+    plural(stats.reusedData,'distinct data line')+' reused on first touch, '+stats.newData+' fetched from RAM.');
   const levels=el('levels');levels.replaceChildren();
   const fills={d:'#077e70',l2:'#356aab',l3:'#7560ae',ram:'#d48526'};
   for(const [k,color] of Object.entries(fills)){
     const metric=node('div','metric'),count=c.data[k],p=n?count/n*100:0;
     const bar=node('div','bar'),fill=node('i');fill.style.setProperty('--color',color);fill.style.width=p+'%';
     bar.append(fill);
-    metric.append(node('span','',n?p.toFixed(1)+'%':'—'),node('b','',compact(count)),k==='ram'?'RAM fills':LEVEL_NAMES[k]+' hits',bar);
+    const unit=(k==='ram'?'RAM fill':LEVEL_NAMES[k]+' hit')+(count===1?'':'s');
+    metric.append(node('span','',n?p.toFixed(1)+'%':'—'),node('b','',compact(count)),' '+unit,bar);
     levels.append(metric);
   }
   const codeTotal=Object.values(c.code).reduce((a,b)=>a+b,0);
-  const totals=[compact(c.reads)+' reads',compact(c.writes)+' writes',compact(c.instructions)+' instructions'];
-  if(replay.fetch)totals.push(compact(codeTotal)+' code-line requests',compact(c.code.i)+' L1I hits');
-  totals.push(compact(c.loss)+' copies evicted');
+  const totals=[plural(c.reads,'read'),plural(c.writes,'write'),plural(c.instructions,'instruction')];
+  if(replay.fetch)totals.push(plural(codeTotal,'code-line request'),plural(c.code.i,'L1I hit'));
+  totals.push(compact(c.loss)+(c.loss===1?' copy':' copies')+' evicted');
   put('totals',totals.join('  ·  '));
   put('logN','IP '+one(replay.q)+' · '+replay.log.length);
   if(el('logs').open)drawLog();
@@ -1322,7 +1434,7 @@ function play(){
   schedule();
 }
 function stepBy(dir,kind='all'){
-  pauseReplay();const [q,step]=replay.find(dir,kind);go(q,step);
+  pauseReplay();const [q,step]=replay.find(dir,kind,false);go(q,step);
 }
 function initPosition(q,step,fromQuery=false){
   pauseReplay();pinned=null;request=null;layoutQ=-1;scrubQ=-1;
@@ -1382,12 +1494,19 @@ function bind(){
   listen('logs','toggle',()=>{if(el('logs').open){pauseReplay();drawLog()}});
   listen('help','click',()=>{pauseReplay();el('guide').showModal()});
   listen('closeGuide','click',()=>el('guide').close());
+  listen('allLines','click',()=>{
+    pauseReplay();el('dirFilter').value='all';el('dirSearch').value='';
+    showDirectory();el('directory').showModal();
+  });
+  listen('dirFilter','change',showDirectory);
+  listen('dirSearch','input',showDirectory);
+  listen('closeDirectory','click',()=>el('directory').close());
   for(const example of document.querySelectorAll('[data-preset]')){
     example.addEventListener('click',()=>jumpTo(example.dataset.preset));
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseReplay()});
   document.addEventListener('keydown',e=>{
-    if(el('guide').open||e.altKey||e.metaKey||e.ctrlKey||e.target.matches('input,select,textarea,[contenteditable]'))return;
+    if(el('guide').open||el('directory').open||e.altKey||e.metaKey||e.ctrlKey||e.target.matches('input,select,textarea,[contenteditable]'))return;
     if(e.key===' '&&e.target.matches('button,summary,a'))return;
     const actions={' ':play,arrowright:()=>stepBy(1),arrowleft:()=>stepBy(-1),
       m:()=>stepBy(1,'memory'),j:()=>stepBy(1,'flow'),n:()=>chooseIP(replay.q+1),
@@ -1408,8 +1527,7 @@ function start(){
     return Number.isInteger(n)&&n>=1&&n<=max?n-1:def;
   };
   const ip=intParam('ip',64,0);
-  const initial=!query.has('ip')&&el('method').value==='vpp'?2:0;
-  initPosition(ip,intParam('step',2000,initial),true);
+  initPosition(ip,intParam('step',2000,0),true);
 }
 try{start()}catch(e){
   el('error').hidden=false;
