@@ -1,0 +1,14 @@
+/data/
+/build/
+__pycache__/
+*.pyc
+/runs/
+/lab.host
+*.pyz
+/results/kernel*.config
+/results/rib.json
+/results/gateway.json
+/results/policy.json
+/results/protocol.json
+*.save
+*.log
