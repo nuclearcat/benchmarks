@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="473" viewBox="0 0 900 473" role="img" aria-labelledby="title desc">
+<title id="title">Linux lookup time by prefix set</title>
+<desc id="desc">Mean active nanoseconds per lookup in the Linux guest. Each pair shows P-core then E-core. The table compares two synthetic /24 sets and one full IPv4 view. Darker cells indicate more time per lookup.</desc>
+<rect width="900" height="473" fill="#FFFFFF"/>
+<text x="28" y="41" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="27" font-weight="700" fill="#122B37">Linux lookup time by prefix set</text>
+<text x="28" y="70" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#415867">Active ns per lookup   ·   Linux 7.1.10 KVM   ·   50% hits   ·   7,864,320 queries per mean</text>
+<text x="28" y="169" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#122B37">ipset hash:net</text>
+<text x="28" y="207" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#122B37">BPF hash</text>
+<text x="28" y="245" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#122B37">BPF LPM trie</text>
+<text x="28" y="283" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#122B37">FIB via BPF</text>
+<text x="28" y="321" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#122B37">FIB direct</text>
+<text x="28" y="359" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#122B37">Sparse (16-bit)</text>
+<text x="28" y="397" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#122B37">DIR-24 (16-bit)</text>
+<text x="300" y="107" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">100 × /24</text>
+<text x="244" y="133" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#415867">P-core</text>
+<rect x="191" y="146" width="107" height="35" rx="3" fill="#C5E5E4"/>
+<text x="244" y="169" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">30.9</text>
+<rect x="191" y="184" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="244" y="207" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">16.5</text>
+<rect x="191" y="222" width="107" height="35" rx="3" fill="#C5E5E4"/>
+<text x="244" y="245" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">41.3</text>
+<rect x="191" y="260" width="107" height="35" rx="3" fill="#C5E5E4"/>
+<text x="244" y="283" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">44.0</text>
+<rect x="191" y="298" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="244" y="321" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">14.0</text>
+<rect x="191" y="336" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="244" y="359" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">7.7</text>
+<rect x="191" y="374" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="244" y="397" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">8.7</text>
+<text x="354" y="133" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#415867">E-core</text>
+<rect x="301" y="146" width="107" height="35" rx="3" fill="#C5E5E4"/>
+<text x="354" y="169" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">47.4</text>
+<rect x="301" y="184" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="354" y="207" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">19.2</text>
+<rect x="301" y="222" width="107" height="35" rx="3" fill="#C5E5E4"/>
+<text x="354" y="245" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">45.5</text>
+<rect x="301" y="260" width="107" height="35" rx="3" fill="#83CAC5"/>
+<text x="354" y="283" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">53.6</text>
+<rect x="301" y="298" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="354" y="321" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">17.9</text>
+<rect x="301" y="336" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="354" y="359" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">10.2</text>
+<rect x="301" y="374" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="354" y="397" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">15.6</text>
+<text x="532" y="107" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">1,000 × /24</text>
+<text x="476" y="133" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#415867">P-core</text>
+<rect x="423" y="146" width="107" height="35" rx="3" fill="#C5E5E4"/>
+<text x="476" y="169" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">40.0</text>
+<rect x="423" y="184" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="476" y="207" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">18.8</text>
+<rect x="423" y="222" width="107" height="35" rx="3" fill="#83CAC5"/>
+<text x="476" y="245" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">69.5</text>
+<rect x="423" y="260" width="107" height="35" rx="3" fill="#C5E5E4"/>
+<text x="476" y="283" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">49.2</text>
+<rect x="423" y="298" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="476" y="321" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">18.2</text>
+<rect x="423" y="336" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="476" y="359" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">8.1</text>
+<rect x="423" y="374" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="476" y="397" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">8.8</text>
+<text x="586" y="133" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#415867">E-core</text>
+<rect x="533" y="146" width="107" height="35" rx="3" fill="#83CAC5"/>
+<text x="586" y="169" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">56.0</text>
+<rect x="533" y="184" width="107" height="35" rx="3" fill="#C5E5E4"/>
+<text x="586" y="207" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">23.3</text>
+<rect x="533" y="222" width="107" height="35" rx="3" fill="#83CAC5"/>
+<text x="586" y="245" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">76.8</text>
+<rect x="533" y="260" width="107" height="35" rx="3" fill="#83CAC5"/>
+<text x="586" y="283" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">63.0</text>
+<rect x="533" y="298" width="107" height="35" rx="3" fill="#C5E5E4"/>
+<text x="586" y="321" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">25.1</text>
+<rect x="533" y="336" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="586" y="359" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">11.2</text>
+<rect x="533" y="374" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="586" y="397" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">16.2</text>
+<text x="764" y="107" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">Full · 1,109,764</text>
+<text x="708" y="133" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#415867">P-core</text>
+<rect x="655" y="146" width="107" height="35" rx="3" fill="#154256"/>
+<text x="708" y="169" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">544.3</text>
+<rect x="655" y="184" width="107" height="35" rx="3" fill="#154256"/>
+<text x="708" y="207" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">325.8</text>
+<rect x="655" y="222" width="107" height="35" rx="3" fill="#154256"/>
+<text x="708" y="245" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">306.9</text>
+<rect x="655" y="260" width="107" height="35" rx="3" fill="#187A77"/>
+<text x="708" y="283" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">225.8</text>
+<rect x="655" y="298" width="107" height="35" rx="3" fill="#187A77"/>
+<text x="708" y="321" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">144.4</text>
+<rect x="655" y="336" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="708" y="359" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">11.3</text>
+<rect x="655" y="374" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="708" y="397" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">8.6</text>
+<text x="818" y="133" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#415867">E-core</text>
+<rect x="765" y="146" width="107" height="35" rx="3" fill="#154256"/>
+<text x="818" y="169" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">652.7</text>
+<rect x="765" y="184" width="107" height="35" rx="3" fill="#154256"/>
+<text x="818" y="207" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">618.7</text>
+<rect x="765" y="222" width="107" height="35" rx="3" fill="#154256"/>
+<text x="818" y="245" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">363.0</text>
+<rect x="765" y="260" width="107" height="35" rx="3" fill="#154256"/>
+<text x="818" y="283" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">317.0</text>
+<rect x="765" y="298" width="107" height="35" rx="3" fill="#187A77"/>
+<text x="818" y="321" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">246.8</text>
+<rect x="765" y="336" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="818" y="359" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">17.9</text>
+<rect x="765" y="374" width="107" height="35" rx="3" fill="#EAF4F5"/>
+<text x="818" y="397" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#122B37">11.3</text>
+<rect x="192" y="435" width="23" height="16" rx="2" fill="#EAF4F5"/>
+<text x="222" y="449" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="400" fill="#415867">Under 20</text>
+<rect x="330" y="435" width="23" height="16" rx="2" fill="#C5E5E4"/>
+<text x="360" y="449" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="400" fill="#415867">20–49.9</text>
+<rect x="468" y="435" width="23" height="16" rx="2" fill="#83CAC5"/>
+<text x="498" y="449" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="400" fill="#415867">50–99.9</text>
+<rect x="606" y="435" width="23" height="16" rx="2" fill="#187A77"/>
+<text x="636" y="449" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="400" fill="#415867">100–249.9</text>
+<rect x="744" y="435" width="23" height="16" rx="2" fill="#154256"/>
+<text x="774" y="449" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="400" fill="#415867">250 and up</text>
+<text x="28" y="449" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" fill="#415867">ns per lookup</text>
+</svg>

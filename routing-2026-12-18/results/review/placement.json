@@ -1,0 +1,17 @@
+{
+  "condition": "Fixed per-length counts from the 100k pair, sampled without replacement",
+  "rib_sha256": "d8fac51de6efde59eaf37113a390bf4a94f79039309825ed3c4ae272bdfe3048",
+  "routes_over_16": 98292,
+  "scatter100k": {
+    "expected_split16": 50947.535833,
+    "observed_split16": 50841,
+    "expected_second_read_pct": 77.73977,
+    "relative_difference_pct": -0.209109
+  },
+  "real100k": {
+    "expected_split16": 18010.497068,
+    "observed_split16": 18017,
+    "expected_second_read_pct": 27.481838,
+    "relative_difference_pct": 0.036106
+  }
+}

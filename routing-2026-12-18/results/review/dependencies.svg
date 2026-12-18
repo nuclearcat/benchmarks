@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="322" viewBox="0 0 900 322" role="img" aria-labelledby="title desc">
+<title id="title">Independent and dependent lookups</title>
+<desc id="desc">Three of the 64 positions in a group are illustrated. Independent addresses are all ready. In a dependent chain each returned label decodes the next address. The two methods see the same decoded addresses and return the same labels.</desc>
+<rect width="900" height="322" fill="#FFFFFF"/>
+<text x="28" y="41" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="27" font-weight="700" fill="#122B37">Independent and dependent lookups</text>
+<text x="872" y="39" text-anchor="end" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#415867">3 of 64 keys shown</text>
+<path d="M28 180 H872" fill="none" stroke="#D7E2E6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="110" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#00796F">Independent</text>
+<text x="28" y="136" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="400" fill="#415867">All keys are ready</text>
+<text x="314" y="77" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" fill="#00796F">Ready</text>
+<rect x="229" y="88" width="172" height="46" rx="7" fill="#E2F5F1"/>
+<text x="239" y="117" text-anchor="start" font-family="Liberation Mono, Consolas, monospace" font-size="17" font-weight="700" fill="#122B37">10.1.5.7</text>
+<path d="M330 111 H352 m-7 -5 l7 5 -7 5" fill="none" stroke="#00796F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="377" cy="111" r="15" fill="#00796F"/>
+<text x="377" y="117" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">4</text>
+<text x="549" y="77" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" fill="#00796F">Ready</text>
+<rect x="464" y="88" width="172" height="46" rx="7" fill="#E2F5F1"/>
+<text x="474" y="117" text-anchor="start" font-family="Liberation Mono, Consolas, monospace" font-size="17" font-weight="700" fill="#122B37">10.1.5.8</text>
+<path d="M565 111 H587 m-7 -5 l7 5 -7 5" fill="none" stroke="#00796F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="612" cy="111" r="15" fill="#00796F"/>
+<text x="612" y="117" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">3</text>
+<text x="784" y="77" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" fill="#00796F">Ready</text>
+<rect x="699" y="88" width="172" height="46" rx="7" fill="#E2F5F1"/>
+<text x="709" y="117" text-anchor="start" font-family="Liberation Mono, Consolas, monospace" font-size="17" font-weight="700" fill="#122B37">10.1.9.9</text>
+<path d="M800 111 H822 m-7 -5 l7 5 -7 5" fill="none" stroke="#00796F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="847" cy="111" r="15" fill="#00796F"/>
+<text x="847" y="117" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">2</text>
+<text x="229" y="161" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#415867">Lookups can overlap</text>
+<text x="28" y="243" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#5744AC">Dependent</text>
+<text x="28" y="269" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="400" fill="#415867">Only key 1 is ready</text>
+<text x="314" y="210" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" fill="#5744AC">Ready</text>
+<rect x="229" y="221" width="172" height="46" rx="7" fill="#EFEDFB"/>
+<text x="239" y="250" text-anchor="start" font-family="Liberation Mono, Consolas, monospace" font-size="17" font-weight="700" fill="#122B37">10.1.5.7</text>
+<path d="M330 244 H352 m-7 -5 l7 5 -7 5" fill="none" stroke="#5744AC" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="377" cy="244" r="15" fill="#5744AC"/>
+<text x="377" y="250" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">4</text>
+<path d="M407 244 H456 m-7 -5 l7 5 -7 5" fill="none" stroke="#5744AC" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="550" y="210" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" fill="#5744AC">Decoded with 4</text>
+<rect x="464" y="221" width="172" height="46" rx="7" fill="#EFEDFB"/>
+<text x="474" y="250" text-anchor="start" font-family="Liberation Mono, Consolas, monospace" font-size="17" font-weight="700" fill="#122B37">10.1.5.8</text>
+<path d="M565 244 H587 m-7 -5 l7 5 -7 5" fill="none" stroke="#5744AC" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="612" cy="244" r="15" fill="#5744AC"/>
+<text x="612" y="250" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">3</text>
+<path d="M642 244 H691 m-7 -5 l7 5 -7 5" fill="none" stroke="#5744AC" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="785" y="210" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" fill="#5744AC">Decoded with 3</text>
+<rect x="699" y="221" width="172" height="46" rx="7" fill="#EFEDFB"/>
+<text x="709" y="250" text-anchor="start" font-family="Liberation Mono, Consolas, monospace" font-size="17" font-weight="700" fill="#122B37">10.1.9.9</text>
+<path d="M800 244 H822 m-7 -5 l7 5 -7 5" fill="none" stroke="#5744AC" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="847" cy="244" r="15" fill="#5744AC"/>
+<text x="847" y="250" text-anchor="middle" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">2</text>
+<text x="229" y="294" text-anchor="start" font-family="Lato, Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#415867">Each result is needed before the next lookup can start</text>
+</svg>

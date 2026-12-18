@@ -1,0 +1,159 @@
+{
+  "example4": {
+    "routes": 4,
+    "slash24": 1,
+    "addresses": 16777216,
+    "vpp_parents16": 1,
+    "parents24": 1,
+    "vpp_root_B": 327680,
+    "vpp_children_B": 2688,
+    "dpdk_root_B": 67108864,
+    "dpdk_children_B": 1024,
+    "lengths": {
+      "8": 1,
+      "16": 1,
+      "24": 1,
+      "32": 1
+    },
+    "edge_keys": 17
+  },
+  "p100": {
+    "routes": 100,
+    "slash24": 100,
+    "addresses": 25600,
+    "vpp_parents16": 100,
+    "parents24": 0,
+    "vpp_root_B": 327680,
+    "vpp_children_B": 134400,
+    "dpdk_root_B": 67108864,
+    "dpdk_children_B": 0,
+    "lengths": {
+      "24": 100
+    },
+    "edge_keys": 402
+  },
+  "p1000": {
+    "routes": 1000,
+    "slash24": 1000,
+    "addresses": 256000,
+    "vpp_parents16": 989,
+    "parents24": 0,
+    "vpp_root_B": 327680,
+    "vpp_children_B": 1329216,
+    "dpdk_root_B": 67108864,
+    "dpdk_children_B": 0,
+    "lengths": {
+      "24": 1000
+    },
+    "edge_keys": 4000
+  },
+  "scatter100k": {
+    "routes": 100000,
+    "slash24": 63979,
+    "addresses": 343168512,
+    "vpp_parents16": 50841,
+    "parents24": 0,
+    "vpp_root_B": 327680,
+    "vpp_children_B": 68330304,
+    "dpdk_root_B": 67108864,
+    "dpdk_children_B": 0,
+    "lengths": {
+      "9": 1,
+      "10": 3,
+      "11": 4,
+      "12": 28,
+      "13": 61,
+      "14": 112,
+      "15": 202,
+      "16": 1297,
+      "17": 772,
+      "18": 1198,
+      "19": 2330,
+      "20": 4234,
+      "21": 4941,
+      "22": 10517,
+      "23": 10321,
+      "24": 63979
+    },
+    "edge_keys": 396842
+  },
+  "real100k": {
+    "routes": 100000,
+    "slash24": 63979,
+    "addresses": 344502528,
+    "vpp_parents16": 18017,
+    "parents24": 0,
+    "vpp_root_B": 327680,
+    "vpp_children_B": 24214848,
+    "dpdk_root_B": 67108864,
+    "dpdk_children_B": 0,
+    "lengths": {
+      "9": 1,
+      "10": 3,
+      "11": 4,
+      "12": 28,
+      "13": 61,
+      "14": 112,
+      "15": 202,
+      "16": 1297,
+      "17": 772,
+      "18": 1198,
+      "19": 2330,
+      "20": 4234,
+      "21": 4941,
+      "22": 10517,
+      "23": 10321,
+      "24": 63979
+    },
+    "edge_keys": 381010
+  },
+  "full": {
+    "routes": 1109764,
+    "slash24": 709403,
+    "addresses": 3128284672,
+    "vpp_parents16": 26875,
+    "parents24": 0,
+    "vpp_root_B": 327680,
+    "vpp_children_B": 36120000,
+    "dpdk_root_B": 67108864,
+    "dpdk_children_B": 0,
+    "lengths": {
+      "8": 16,
+      "9": 14,
+      "10": 39,
+      "11": 97,
+      "12": 299,
+      "13": 588,
+      "14": 1201,
+      "15": 2165,
+      "16": 13815,
+      "17": 8437,
+      "18": 13433,
+      "19": 25833,
+      "20": 46356,
+      "21": 55226,
+      "22": 116129,
+      "23": 116713,
+      "24": 709403
+    },
+    "edge_keys": 2457916
+  },
+  "sweep": {
+    "routes": 4,
+    "slash24": 1,
+    "addresses": 16777216,
+    "vpp_parents16": 1,
+    "parents24": 1,
+    "vpp_root_B": 327680,
+    "vpp_children_B": 2688,
+    "dpdk_root_B": 67108864,
+    "dpdk_children_B": 1024,
+    "lengths": {
+      "8": 1,
+      "16": 1,
+      "24": 1,
+      "32": 1
+    },
+    "edge_keys": 17
+  }
+}
